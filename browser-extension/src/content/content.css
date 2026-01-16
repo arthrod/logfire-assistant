@@ -1,0 +1,340 @@
+/* Pydra Floating Action Button - Logfire Style */
+#pydra-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(20, 20, 20, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #22d3ee;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 999999;
+}
+
+#pydra-fab:hover {
+  background: rgba(30, 30, 30, 0.95);
+  border-color: rgba(34, 211, 238, 0.3);
+  color: #22d3ee;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(34, 211, 238, 0.2) inset,
+    0 0 20px rgba(34, 211, 238, 0.1);
+  transform: translateY(-2px);
+}
+
+#pydra-fab:active {
+  transform: translateY(0);
+  background: rgba(25, 25, 25, 0.95);
+}
+
+#pydra-fab svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+
+/* Subtle pulse animation on idle */
+@keyframes pydra-pulse {
+  0%, 100% {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  }
+  50% {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+      0 0 12px rgba(34, 211, 238, 0.15);
+  }
+}
+
+#pydra-fab:not(:hover) {
+  animation: pydra-pulse 3s ease-in-out infinite;
+}
+
+/* Hide button when sidebar is open */
+#pydra-fab.hidden {
+  display: none;
+}
+
+/* Raw Data tab highlight */
+.pydra-highlight {
+  position: relative;
+  background: rgba(34, 211, 238, 0.1) !important;
+  border-color: rgba(34, 211, 238, 0.4) !important;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.3) !important;
+  animation: pydra-tab-pulse 2s ease-in-out infinite;
+}
+
+@keyframes pydra-tab-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(34, 211, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+  }
+}
+
+/* Tooltip for Raw Data tab */
+.pydra-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 12px;
+  background: rgba(20, 20, 20, 0.95);
+  color: #22d3ee;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  z-index: 999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pydra-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(34, 211, 238, 0.3);
+}
+
+.pydra-highlight:hover .pydra-tooltip {
+  opacity: 1;
+}
+
+/* Pydra icon on span rows */
+.pydra-span-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(34, 211, 238, 0.5);
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+/* Show on row hover */
+.group\/list-item:hover .pydra-span-icon {
+  opacity: 1;
+}
+
+.pydra-span-icon:hover {
+  background: rgba(34, 211, 238, 0.15);
+  color: #22d3ee;
+  transform: scale(1.1);
+}
+
+.pydra-span-icon:active {
+  transform: scale(0.95);
+}
+
+/* Selected state - always visible with filled style */
+.pydra-span-icon.pydra-selected {
+  opacity: 1;
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.2);
+}
+
+.pydra-span-icon.pydra-selected:hover {
+  background: rgba(34, 211, 238, 0.3);
+  color: #22d3ee;
+}
+
+/* Pulsing animation for the icon */
+@keyframes pydra-icon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+  }
+}
+
+.pydra-span-icon:hover {
+  animation: pydra-icon-pulse 1.5s ease-in-out infinite;
+}
+
+/* Make sure the icon is visible in the row layout */
+.pydra-enhanced {
+  position: relative;
+}
+
+/* =============================================
+   Project Unavailable State - Red Styling
+   ============================================= */
+
+/* Warning banner at top of page */
+#pydra-warning-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999998;
+  background: rgba(239, 68, 68, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 2px 12px rgba(239, 68, 68, 0.3);
+  animation: pydra-banner-slide-in 0.3s ease-out;
+}
+
+@keyframes pydra-banner-slide-in {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.pydra-warning-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: #fff;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.pydra-warning-content svg {
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.pydra-warning-content strong {
+  font-weight: 600;
+  color: #fef2f2;
+}
+
+.pydra-warning-dismiss {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.15s ease;
+}
+
+.pydra-warning-dismiss:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Red styling for FAB when project unavailable */
+.pydra-project-unavailable #pydra-fab {
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.pydra-project-unavailable #pydra-fab:hover {
+  background: rgba(220, 53, 53, 0.95);
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(239, 68, 68, 0.3) inset,
+    0 0 20px rgba(239, 68, 68, 0.2);
+}
+
+.pydra-project-unavailable #pydra-fab:not(:hover) {
+  animation: pydra-pulse-red 3s ease-in-out infinite;
+}
+
+@keyframes pydra-pulse-red {
+  0%, 100% {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  }
+  50% {
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+      0 0 12px rgba(239, 68, 68, 0.3);
+  }
+}
+
+/* Red styling for Raw Data tab highlight when project unavailable */
+.pydra-project-unavailable .pydra-highlight {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3) !important;
+  animation: pydra-tab-pulse-red 2s ease-in-out infinite;
+}
+
+@keyframes pydra-tab-pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+  }
+}
+
+/* Red tooltip when project unavailable */
+.pydra-project-unavailable .pydra-tooltip {
+  background: rgba(239, 68, 68, 0.95);
+  color: #fff;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.pydra-project-unavailable .pydra-tooltip::after {
+  border-top-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Red styling for span row icons when project unavailable */
+.pydra-project-unavailable .pydra-span-icon {
+  color: rgba(239, 68, 68, 0.5);
+}
+
+.pydra-project-unavailable .pydra-span-icon:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.pydra-project-unavailable .pydra-span-icon:hover {
+  animation: pydra-icon-pulse-red 1.5s ease-in-out infinite;
+}
+
+@keyframes pydra-icon-pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.2);
+  }
+}

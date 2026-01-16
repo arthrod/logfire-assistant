@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "LogFire - AI Agent Debugger",
+  "version": "0.1.0",
+  "description": "Debug and analyze AI agents with Pydantic Logfire",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    },
+    "default_title": "LogFire"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://logfire.pydantic.dev/*",
+    "https://logfire-us.pydantic.dev/*",
+    "https://logfire-eu.pydantic.dev/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://logfire.pydantic.dev/*",
+        "https://logfire-us.pydantic.dev/*",
+        "https://logfire-eu.pydantic.dev/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidebar/index.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar/*", "styles/*", "chunks/*"],
+      "matches": [
+        "https://logfire.pydantic.dev/*",
+        "https://logfire-us.pydantic.dev/*",
+        "https://logfire-eu.pydantic.dev/*"
+      ]
+    }
+  ]
+}

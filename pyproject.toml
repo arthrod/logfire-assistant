@@ -1,0 +1,9 @@
+[project]
+name = "polly-logfire"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi-fullstack>=0.1.5",
+    "pydantic-ai>=1.43.0",
+]
