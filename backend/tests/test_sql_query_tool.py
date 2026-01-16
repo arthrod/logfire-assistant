@@ -1,7 +1,7 @@
 """Tests for SQL query tool utilities."""
 
 import json
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 

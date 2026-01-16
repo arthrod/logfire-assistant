@@ -1,6 +1,6 @@
 """Tests for AI agent module (PydanticAI)."""
 
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -78,7 +78,7 @@ class TestLogfireAgent:
         mock_agent_cls.__getitem__.return_value.return_value = mock_agent_instance
 
         agent = LogfireAgent()
-        result = agent.get_agent(LLMProvider.OPENAI, "gpt-4o", "sk-test-key")
+        agent.get_agent(LLMProvider.OPENAI, "gpt-4o", "sk-test-key")
 
         assert agent._agent is not None
         assert agent._cache_key == (LLMProvider.OPENAI, "gpt-4o", "sk-test-key")
