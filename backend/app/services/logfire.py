@@ -207,14 +207,15 @@ class LogfireService:
             async with AsyncLogfireQueryClient(
                 read_token=token,
                 base_url=self.base_url,
-                timeout=self.timeout,  # type: ignore[arg-type]
+                timeout=self.timeout,
             ) as client:
-                return await client.query_json_rows(  # type: ignore[return-value]
+                result = await client.query_json_rows(
                     sql=sql,
                     min_timestamp=min_timestamp,
                     max_timestamp=max_timestamp,
                     limit=min(limit, 10000),
                 )
+                return list(result)  # Convert RowQueryResults to list
 
         return await _handle_request(_execute, self.timeout, "executing query")
 
@@ -226,7 +227,7 @@ class LogfireService:
             async with AsyncLogfireQueryClient(
                 read_token=token,
                 base_url=self.base_url,
-                timeout=self.timeout,  # type: ignore[arg-type]
+                timeout=self.timeout,
             ) as client:
                 token_info = await client.info()
                 org_name = token_info.get("organization_name", "")
@@ -247,7 +248,7 @@ class LogfireService:
             async with AsyncLogfireQueryClient(
                 read_token=token,
                 base_url=self.base_url,
-                timeout=self.timeout,  # type: ignore[arg-type]
+                timeout=self.timeout,
             ) as client:
                 response = await client.client.get("/v1/schemas")
                 response.raise_for_status()
@@ -312,10 +313,10 @@ class LogfireService:
             async with AsyncLogfireQueryClient(
                 read_token=token,
                 base_url=self.base_url,
-                timeout=self.timeout,  # type: ignore[arg-type]
+                timeout=self.timeout,
             ) as client:
                 result = await client.query_json_rows(sql=sql, limit=100)
-                environments = _parse_environments_response(result)  # type: ignore[arg-type]
+                environments = _parse_environments_response(result)
                 logger.info(f"Found {len(environments)} environments: {environments}")
                 return environments
 

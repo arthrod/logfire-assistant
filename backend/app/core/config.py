@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     POSTGRES_PASSWORD: str = ""
     POSTGRES_DB: str = "polly_logfire"
 
-    @computed_field  # type: ignore[prop-decorator]
+    @computed_field
     @property
     def DATABASE_URL(self) -> str:
         """Build async PostgreSQL connection URL."""
@@ -55,7 +55,7 @@ class Settings(BaseSettings):
             f"@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
         )
 
-    @computed_field  # type: ignore[prop-decorator]
+    @computed_field
     @property
     def DATABASE_URL_SYNC(self) -> str:
         """Build sync PostgreSQL connection URL (for Alembic)."""
@@ -96,7 +96,7 @@ class Settings(BaseSettings):
     REDIS_PASSWORD: str | None = None
     REDIS_DB: int = 0
 
-    @computed_field  # type: ignore[prop-decorator]
+    @computed_field
     @property
     def REDIS_URL(self) -> str:
         """Build Redis connection URL."""

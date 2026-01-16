@@ -412,7 +412,7 @@ async def generate_chart(
             if error := _validate_sankey(sankey_nodes, sankey_links):
                 return _error_response(error, "Check node ids and link references")
             # sankey_nodes and sankey_links are guaranteed non-None after validation
-            chart_spec = _build_sankey_chart(title, sankey_nodes, sankey_links, description)  # type: ignore[arg-type]
+            chart_spec = _build_sankey_chart(title, sankey_nodes, sankey_links, description)
 
         else:
             return _error_response(
