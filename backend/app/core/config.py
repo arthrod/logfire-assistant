@@ -108,18 +108,6 @@ class Settings(BaseSettings):
     RATE_LIMIT_REQUESTS: int = 100
     RATE_LIMIT_PERIOD: int = 60  # seconds
 
-    # === File Storage (S3/MinIO) ===
-    S3_ENDPOINT: str | None = None
-    S3_ACCESS_KEY: str = ""
-    S3_SECRET_KEY: str = ""
-    S3_BUCKET: str = "polly_logfire"
-    S3_REGION: str = "us-east-1"
-
-    # === AI Agent (pydantic_ai) ===
-    # Note: OPENAI_API_KEY is stored per-user in database, not here
-    AI_MODEL: str = "gpt-4o"
-    AI_TEMPERATURE: float = 0.7
-
     # === CORS ===
     CORS_ORIGINS: list[str] = ["http://localhost:3000", "http://localhost:8080"]
     CORS_ALLOW_CREDENTIALS: bool = True

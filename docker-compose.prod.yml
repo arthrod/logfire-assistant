@@ -2,12 +2,12 @@
 # with Traefik reverse proxy
 #
 # Usage:
-#   1. Copy .env.prod.example to .env.prod and fill in values:
-#      cp .env.prod.example .env.prod
+#   1. Copy backend/.env.prod.example to backend/.env.prod and fill in values:
+#      cp backend/.env.prod.example backend/.env.prod
 #   2. Run: docker-compose -f docker-compose.prod.yml up -d
 #
 # Prerequisites:
-#   1. Configure .env.prod with DOMAIN and ACME_EMAIL
+#   1. Configure backend/.env.prod with DOMAIN and ACME_EMAIL
 #   2. Ensure ports 80 and 443 are available
 #   3. Generate passwords: openssl rand -base64 32
 
@@ -71,8 +71,7 @@ services:
       dockerfile: Dockerfile
     container_name: polly_logfire_backend
     env_file:
-      - .env.prod
-      - ./backend/.env
+      - ./backend/.env.prod
     environment:
       - DEBUG=false
       - ENVIRONMENT=production

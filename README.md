@@ -71,20 +71,21 @@ AI-powered assistant for analyzing and debugging applications using [Pydantic Lo
 ### Backend Setup
 
 ```bash
-cd backend
-
 # Install dependencies
-uv sync
+make install
 
 # Configure environment
-cp .env.example .env
-# Edit .env with your settings (database, API keys, etc.)
+cp backend/.env.example backend/.env
+# Edit backend/.env with your settings
 
-# Run database migrations
-uv run alembic upgrade head
+# Start database
+make db-init
 
-# Start the server
-uv run uvicorn app.main:app --reload --port 8000
+# Run migrations (first time)
+make db-upgrade
+
+# Start the development server
+make run dev
 ```
 
 ### Browser Extension Setup
@@ -105,43 +106,30 @@ bun run build
 # 4. Select the `browser-extension/dist` folder
 ```
 
-### Docker Setup
-
-```bash
-# Start all services (PostgreSQL, Redis, Backend)
-docker compose up -d
-
-# Run migrations
-docker compose exec backend alembic upgrade head
-```
-
 ## Development
 
 ### Backend Commands
 
 ```bash
-cd backend
+# Development server
+make run dev
 
-# Run development server
-uv run uvicorn app.main:app --reload --port 8000
-
-# Run tests
-pytest
+# Tests
+make test
+make test-cov          # With coverage
 
 # Lint and format
-ruff check . --fix && ruff format .
+make lint              # Check only
+make format            # Auto-fix
 
-# Database migrations
-uv run alembic upgrade head              # Apply migrations
-uv run alembic revision --autogenerate -m "Description"  # Create migration
+# Database
+make db-init           # Start DB + migrate
+make db-upgrade        # Apply migrations
+make db-migrate        # Create new migration
 
-# CLI commands
-uv run polly_logfire server run --reload  # Start server
-uv run polly_logfire server routes        # Show all routes
-uv run polly_logfire db migrate -m "msg"  # Create migration
-uv run polly_logfire db upgrade           # Apply migrations
-uv run polly_logfire user create-admin    # Create admin user
-uv run polly_logfire cmd seed             # Seed database
+# Docker
+make docker-up         # Start all services
+make docker-down       # Stop all services
 ```
 
 ### Browser Extension Commands
@@ -157,6 +145,11 @@ bun run build
 
 # Type checking
 bun run typecheck
+
+# Lint and format (Biome)
+bun run check      # Lint + format with auto-fix
+bun run lint       # Lint only
+bun run format     # Format only
 ```
 
 ## Project Structure
@@ -192,25 +185,27 @@ bun run typecheck
 
 ## Environment Variables
 
-Key variables for `.env`:
+All env files are in `backend/`:
+
+```
+backend/
+├── .env              # Your local config (not in git)
+├── .env.example      # Template for local development
+└── .env.prod.example # Template for production Docker
+```
+
+Key variables (see `backend/.env.example` for full list):
 
 ```bash
-# App
 ENVIRONMENT=local
-SECRET_KEY=your-secret-key-here
+SECRET_KEY=your-secret-key  # Generate: openssl rand -hex 32
 
 # Database
 POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=secret
-POSTGRES_DB=polly_logfire
+POSTGRES_PASSWORD=postgres
 
 # Redis
-REDIS_URL=redis://localhost:6379/0
-
-# LLM Providers (users configure their own keys in the extension)
-# No server-side API keys needed - users provide their own
+REDIS_HOST=localhost
 
 # Logfire (for backend observability, optional)
 LOGFIRE_TOKEN=your-logfire-token

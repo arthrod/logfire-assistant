@@ -22,16 +22,20 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
-        run: uv sync --directory backend --dev
+        run: uv sync --dev
+        working-directory: backend
 
       - name: Run ruff check
-        run: uv run --directory backend ruff check app tests cli
+        run: uv run ruff check app tests
+        working-directory: backend
 
       - name: Run ruff format check
-        run: uv run --directory backend ruff format app tests cli --check
+        run: uv run ruff format app tests --check
+        working-directory: backend
 
       - name: Run mypy
-        run: uv run --directory backend mypy app
+        run: uv run mypy app
+        working-directory: backend
 
   test:
     runs-on: ubuntu-latest
@@ -71,10 +75,12 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
-        run: uv sync --directory backend --dev
+        run: uv sync --dev
+        working-directory: backend
 
       - name: Run tests
-        run: uv run --directory backend pytest tests/ -v --cov=app --cov-report=xml
+        run: uv run pytest tests/ -v --cov=app --cov-report=xml
+        working-directory: backend
         env:
           POSTGRES_HOST: localhost
           POSTGRES_PORT: 5432
@@ -105,10 +111,12 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
-        run: uv sync --directory backend --dev
+        run: uv sync --dev
+        working-directory: backend
 
       - name: Install pip-audit
-        run: uv pip install pip-audit
+        run: uv add --dev pip-audit
+        working-directory: backend
 
       - name: Run pip-audit
         run: uv run pip-audit --require-hashes=false --progress-spinner=off
