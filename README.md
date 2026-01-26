@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/screenshots/home_page.png" alt="Logfire AI Assistant" width="800">
-</p>
-
 <h1 align="center">Logfire AI Assistant</h1>
 
 <p align="center">
@@ -19,6 +15,11 @@
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg?logo=python&logoColor=white" alt="Python 3.11+"></a>
   <a href="https://github.com/pydantic/pydantic-ai"><img src="https://img.shields.io/badge/PydanticAI-E92063?logo=pydantic&logoColor=white" alt="PydanticAI"></a>
   <a href="https://logfire.pydantic.dev"><img src="https://img.shields.io/badge/Logfire-E92063?logo=pydantic&logoColor=white" alt="Logfire"></a>
+  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI"></a>
+  <a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"></a>
+  <a href="https://redis.io"><img src="https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white" alt="Redis"></a>
+  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black" alt="React"></a>
+  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript"></a>
 </p>
 
 <p align="center">
@@ -37,6 +38,7 @@
 
 <p align="center">
   <img src="assets/screenshots/demo.gif" alt="Logfire AI Assistant Demo" width="600">
+  <br><i>Ask questions in natural language, get SQL queries and visualizations</i>
 </p>
 
 ## Why Use It?
@@ -57,6 +59,7 @@ This assistant acts as your **AI debugging partner** — it understands agent ar
 
 <p align="center">
   <img src="assets/screenshots/home_page.png" alt="Home Page" width="800">
+  <br><i>Chrome extension sidebar integrated with Logfire dashboard</i>
 </p>
 
 ### Core Features
@@ -64,15 +67,18 @@ This assistant acts as your **AI debugging partner** — it understands agent ar
 | Query Results | SQL Generation |
 |:---:|:---:|
 | ![Query Results](assets/screenshots/chat_with_results.png) | ![SQL Query](assets/screenshots/sql_query_view.png) |
+| *AI responses with data tables* | *View generated SQL queries* |
 
 | Chart Visualization | Span Analysis |
 |:---:|:---:|
 | ![Chart](assets/screenshots/chart_view.png) | ![Span Select](assets/screenshots/span_select.png) |
+| *Auto-generated charts from query results* | *Select spans directly in Logfire UI* |
 
 ### Task Progress & Agentic Workflow
 
 <p align="center">
   <img src="assets/screenshots/todo.png" alt="Task Progress" width="500">
+  <br><i>Real-time task progress during complex analysis</i>
 </p>
 
 ### Settings & Configuration
@@ -80,37 +86,33 @@ This assistant acts as your **AI debugging partner** — it understands agent ar
 | Multi-Project Support | Custom Prompts |
 |:---:|:---:|
 | ![Projects](assets/screenshots/projects.png) | ![Prompts](assets/screenshots/prompts_config.png) |
+| *Switch between Logfire projects* | *Create reusable prompt templates* |
 
 | LLM Model Selection | Customization |
 |:---:|:---:|
 | ![LLM Providers](assets/screenshots/llm_providers.png) | ![Style](assets/screenshots/style.png) |
+| *Choose from multiple AI models* | *Customize appearance and behavior* |
 
 ### Additional Features
 
 | Slash Commands | Conversation History |
 |:---:|:---:|
 | ![Prompts View](assets/screenshots/prompts_view.png) | ![Conversations](assets/screenshots/conversations.png) |
+| *Quick access to saved prompts* | *Browse and continue past conversations* |
 
 | File Attachments | Project Memory |
 |:---:|:---:|
 | ![File Input](assets/screenshots/file_input.png) | ![Project Memory](assets/screenshots/project_memory.png) |
+| *Attach files for context* | *Search across conversation history* |
 
 | LLM API Keys Configuration |
 |:---:|
 | ![LLM Config](assets/screenshots/llm_providers_config.png) |
+| *Configure API keys for OpenAI, OpenRouter, or Pydantic AI Gateway* |
 
 ---
 
 ## ✨ Features
-
-<p align="center">
-  <a href="https://ai.pydantic.dev"><img src="https://img.shields.io/badge/PydanticAI-E92063?logo=pydantic&logoColor=white" alt="PydanticAI"></a>
-  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI"></a>
-  <a href="https://www.postgresql.org"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL"></a>
-  <a href="https://redis.io"><img src="https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white" alt="Redis"></a>
-  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black" alt="React"></a>
-  <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript"></a>
-</p>
 
 | Feature | Description |
 |---------|-------------|
@@ -165,7 +167,7 @@ You: "Why did this request take so long?"
                     │
                     ▼
 ┌─────────────────────────────────────────────────────────┐
-│  Chrome Extension                                        │
+│  Chrome Extension                                       │
 │  • Captures span context (trace_id, span_id)            │
 │  • Sends question via WebSocket                         │
 └─────────────────────────────────────────────────────────┘
@@ -191,7 +193,7 @@ Answer: "The database query on line 42 took 3.2s due to
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    Chrome Extension                          │
+│                    Chrome Extension                         │
 │  ┌─────────────────┐  ┌──────────────────────────────────┐  │
 │  │ Content Script  │  │         Sidebar Panel            │  │
 │  │ (Logfire page)  │  │  • Chat interface                │  │
@@ -204,17 +206,17 @@ Answer: "The database query on line 42 took 3.2s due to
             └──────────┬───────────────┘
                        ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                      Backend (FastAPI)                       │
+│                      Backend (FastAPI)                      │
 │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   │
 │  │   API Routes │  │   Services   │  │   AI Agent       │   │
 │  │   /api/v1/*  │──│              │──│   (PydanticAI)   │   │
 │  └──────────────┘  └──────────────┘  └────────┬─────────┘   │
 │                                               │             │
-│  ┌──────────────┐  ┌──────────────┐  ┌────────▼─────────┐   │
-│  │  PostgreSQL  │  │    Redis     │  │  Logfire API     │   │
-│  │  (users,     │  │  (cache,     │  │  (query data)    │   │
-│  │  conversations)│ │  rate limit) │  └──────────────────┘   │
-│  └──────────────┘  └──────────────┘                         │
+│  ┌────────────────┐  ┌──────────────┐  ┌──────▼───────────┐ │
+│  │  PostgreSQL    │  │    Redis     │  │  Logfire API     │ │
+│  │  (users,       │  │  (cache,     │  │  (query data)    │ │
+│  │  conversations)│  │  rate limit) │  └──────────────────┘ │
+│  └────────────────┘  └──────────────┘                       │
 └─────────────────────────────────────────────────────────────┘
 ```
 
