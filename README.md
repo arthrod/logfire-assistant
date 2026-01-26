@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/screenshots/home_page.png" alt="Polly for Logfire" width="800">
+  <img src="assets/screenshots/home_page.png" alt="Logfire AI Assistant" width="800">
 </p>
 
-<h1 align="center">Polly for Logfire</h1>
+<h1 align="center">Logfire AI Assistant</h1>
 
 <p align="center">
-  <b>AI-Powered Debugging for Pydantic Logfire — Like LangSmith's Polly, but for Logfire</b>
+  <b>AI-Powered Debugging and Analysis for Pydantic Logfire</b>
 </p>
 
 <p align="center">
@@ -33,15 +33,13 @@
 
 ---
 
-**Polly for Logfire** is an AI-powered assistant that helps you debug, analyze, and understand your applications using [Pydantic Logfire](https://logfire.pydantic.dev). Ask questions in plain English, get instant answers with SQL queries and visualizations.
-
-Inspired by [LangChain's Polly](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/) for LangSmith — now available for the Pydantic ecosystem.
+**Logfire AI Assistant** is an AI-powered tool that helps you debug, analyze, and understand your applications using [Pydantic Logfire](https://logfire.pydantic.dev). Ask questions in plain English, get instant answers with SQL queries and visualizations.
 
 <p align="center">
-  <img src="assets/screenshots/demo.gif" alt="Polly Demo" width="600">
+  <img src="assets/screenshots/demo.gif" alt="Logfire AI Assistant Demo" width="600">
 </p>
 
-## Why Polly?
+## Why Use It?
 
 Debugging AI agents and complex applications is hard:
 
@@ -49,7 +47,7 @@ Debugging AI agents and complex applications is hard:
 - **Complex prompts** — System prompts can be lengthy, making it hard to spot issues
 - **Multi-turn conversations** — Understanding what happened requires looking across entire interaction histories
 
-Polly acts as your **AI debugging partner** — it understands agent architectures, recognizes failure patterns, and helps you ship better software faster.
+This assistant acts as your **AI debugging partner** — it understands agent architectures, recognizes failure patterns, and helps you ship better software faster.
 
 ---
 
@@ -287,11 +285,11 @@ LOGFIRE_TOKEN=your-token       # Optional, for backend observability
 
 ---
 
-## 🙏 Inspiration
+## 🙏 Built With
 
-- [Polly by LangChain](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/) — The original AI Agent Engineer for LangSmith
 - [Pydantic Logfire](https://logfire.pydantic.dev) — Observability platform from the Pydantic team
-- [Pydantic AI](https://ai.pydantic.dev) — The agent framework powering Polly
+- [Pydantic AI](https://ai.pydantic.dev) — The agent framework powering this assistant
+- Inspired by [Polly by LangChain](https://blog.langchain.com/introducing-polly-your-ai-agent-engineer/) — AI Agent Engineer for LangSmith
 
 ---
 
