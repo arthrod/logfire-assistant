@@ -1,0 +1,8 @@
+# pip-audit configuration
+# https://github.com/pypa/pip-audit
+
+[tool.pip-audit]
+# Ignore vulnerabilities that don't have a fix yet
+ignore-vulns = [
+    "CVE-2026-0994",  # protobuf - no fix available yet
+]
