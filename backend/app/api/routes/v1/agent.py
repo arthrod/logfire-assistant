@@ -263,7 +263,7 @@ async def _link_chart_to_tool_call(db, tc: dict, tool_call_id: UUID) -> None:
         logger.warning(f"Failed to link chart: {e}, result: {tc['result'][:200]}")
 
 
-@router.websocket("/ws/agent")
+@router.websocket("/ws/pydra")
 async def logfire_websocket(
     websocket: WebSocket,
     user: User = Depends(get_current_user_ws),

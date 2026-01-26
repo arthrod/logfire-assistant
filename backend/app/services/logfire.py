@@ -215,7 +215,8 @@ class LogfireService:
                     max_timestamp=max_timestamp,
                     limit=min(limit, 10000),
                 )
-                return list(result)  # Convert RowQueryResults to list
+                # RowQueryResults is a TypedDict with 'columns' and 'rows' keys
+                return list(result["rows"])
 
         return await _handle_request(_execute, self.timeout, "executing query")
 

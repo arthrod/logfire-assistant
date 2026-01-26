@@ -4,14 +4,10 @@ import logging
 import re
 import time
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
-
 from pydantic_ai import RunContext
 
+from app.agents.deps import Deps
 from app.agents.sql_agent import SQLAgentDeps, get_sql_agent
-
-if TYPE_CHECKING:
-    from app.agents.assistant import Deps
 from app.services.logfire import LogfireService
 
 logger = logging.getLogger(__name__)
@@ -139,7 +135,7 @@ async def _generate_sql_with_retry(
     return generated_sql, explanation, warnings
 
 
-async def query_logfire_data(ctx: "RunContext[Deps]", question: str) -> str:
+async def query_logfire_data(ctx: RunContext[Deps], question: str) -> str:
     """Query Logfire telemetry data using natural language.
 
     Translates natural language questions into SQL and executes against Logfire.
