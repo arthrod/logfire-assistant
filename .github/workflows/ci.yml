@@ -120,7 +120,8 @@ jobs:
         run: uv pip install pip-audit
 
       - name: Run pip-audit
-        run: uv run pip-audit --progress-spinner off
+        # Ignore CVE-2026-0994 (protobuf) - no fix available yet
+        run: uv run pip-audit --progress-spinner off --ignore-vuln CVE-2026-0994
 
   # Browser Extension CI
   extension-lint:
