@@ -37,6 +37,7 @@ dependencies = [
     # Security fixes for transitive dependencies
     "jaraco-context>=6.1.0",
     "pyasn1>=0.6.2",
+    "protobuf>=6.33.4",
 ]
 
 # Dev dependencies are in [dependency-groups] section for uv sync --dev
