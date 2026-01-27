@@ -1,7 +1,9 @@
-<h1 align="center">Logfire AI Assistant</h1>
+<h1 align="center">Logfire AI Assistant by Vstorm</h1>
 
 <p align="center">
   <b>AI-Powered Debugging and Analysis for Pydantic Logfire</b>
+  <br>
+  <sub>Built by <a href="https://vstorm.co/">Vstorm</a> — AI tooling for modern development teams</sub>
 </p>
 
 <p align="center">
@@ -34,7 +36,7 @@
 
 ---
 
-**Logfire AI Assistant** is an AI-powered tool that helps you debug, analyze, and understand your applications using [Pydantic Logfire](https://logfire.pydantic.dev). Ask questions in plain English, get instant answers with SQL queries and visualizations.
+**Logfire AI Assistant by Vstorm** is an AI-powered tool that helps you debug, analyze, and understand your applications using [Pydantic Logfire](https://logfire.pydantic.dev). Ask questions in plain English, get instant answers with SQL queries and visualizations. Developed by [Vstorm](https://vstorm.co/) as part of our open-source AI developer tools ecosystem.
 
 <p align="center">
   <img src="assets/screenshots/demo.gif" alt="Logfire AI Assistant Demo" width="600">
@@ -49,7 +51,7 @@ Debugging AI agents and complex applications is hard:
 - **Complex prompts** — System prompts can be lengthy, making it hard to spot issues
 - **Multi-turn conversations** — Understanding what happened requires looking across entire interaction histories
 
-This assistant acts as your **AI debugging partner** — it understands agent architectures, recognizes failure patterns, and helps you ship better software faster.
+Vstorm's Logfire AI Assistant acts as your **AI debugging partner** — it understands agent architectures, recognizes failure patterns, and helps you ship better software faster.
 
 ---
 
@@ -74,12 +76,6 @@ This assistant acts as your **AI debugging partner** — it understands agent ar
 | ![Chart](assets/screenshots/chart_view.png) | ![Span Select](assets/screenshots/span_select.png) |
 | *Auto-generated charts from query results* | *Select spans directly in Logfire UI* |
 
-### Task Progress & Agentic Workflow
-
-<p align="center">
-  <img src="assets/screenshots/todo.png" alt="Task Progress" width="500">
-  <br><i>Real-time task progress during complex analysis</i>
-</p>
 
 ### Settings & Configuration
 
@@ -104,11 +100,6 @@ This assistant acts as your **AI debugging partner** — it understands agent ar
 |:---:|:---:|
 | ![File Input](assets/screenshots/file_input.png) | ![Project Memory](assets/screenshots/project_memory.png) |
 | *Attach files for context* | *Search across conversation history* |
-
-| LLM API Keys Configuration |
-|:---:|
-| ![LLM Config](assets/screenshots/llm_providers_config.png) |
-| *Configure API keys for OpenAI, OpenRouter, or Pydantic AI Gateway* |
 
 ---
 
@@ -302,5 +293,5 @@ See [LICENSE](LICENSE) for details.
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/vstorm-co">VStorm</a>
+  Made with ❤️ by <a href="https://github.com/vstorm-co">Vstorm</a>
 </p>
