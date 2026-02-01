@@ -114,3 +114,6 @@ yarn-error.log*
 
 # Browser extension build
 browser-extension/dist/
+
+# MkDocs build output
+site/
