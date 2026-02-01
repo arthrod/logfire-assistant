@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Logfire AI Assistant
+message: "If you use this software, please cite it."
+authors:
+  - name: Vstorm
+    website: https://vstorm.co
+repository-code: https://github.com/vstorm-co/logfire-assistant
+license: MIT
+type: software
