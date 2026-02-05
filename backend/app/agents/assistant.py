@@ -20,7 +20,6 @@ from app.agents.deps import DEFAULT_DATA_REGION, CallbackTodoStorage, Deps
 from app.agents.models import LLMProvider
 from app.agents.prompts.main_agent import LOGFIRE_SYSTEM_PROMPT
 from app.agents.tools.chart_tool import generate_chart
-from app.agents.tools.memory_search_tool import search_project_memory
 from app.agents.tools.sql_query_tool import query_logfire_data
 
 logger = logging.getLogger(__name__)
@@ -142,22 +141,6 @@ def _build_custom_instructions(ctx: RunContext[Deps]) -> str:
     )
 
 
-def _build_project_memory_context(ctx: RunContext[Deps]) -> str:
-    """Add project memory instructions when enabled."""
-    if not ctx.deps.project_memory_enabled:
-        return ""
-    return (
-        "\n\n## Project Memory\n"
-        "You have access to the user's past conversations in this project. "
-        "Use the `search_project_memory` tool to find relevant context from previous sessions when:\n"
-        "- The user refers to something discussed before\n"
-        "- You need context about previous debugging sessions or analyses\n"
-        "- The user asks about past findings or recommendations\n"
-        "- Understanding historical context would help answer the current question\n\n"
-        "When you find relevant past conversations, summarize the key findings and "
-        "reference which conversation they came from."
-    )
-
 
 class LogfireAgent:
     """Logfire agent for trace analysis.
@@ -239,11 +222,9 @@ class LogfireAgent:
         agent.system_prompt(_build_span_context)
         agent.system_prompt(_build_project_context)
         agent.system_prompt(_build_custom_instructions)
-        agent.system_prompt(_build_project_memory_context)
 
         agent.tool(query_logfire_data)
         agent.tool_plain(generate_chart)
-        agent.tool(search_project_memory)
 
         return agent
 

@@ -5,7 +5,6 @@ import { useContextStore } from '@/stores/context-store';
 import { useProjectsStore } from '@/stores/projects-store';
 import { useSettingsStore } from '@/stores/settings-store';
 import { ChatInput } from './ChatInput';
-import { ChatOptions } from './ChatOptions';
 import { ConnectionStatus } from './ConnectionStatus';
 import { EnvironmentSelector } from './EnvironmentSelector';
 import type { AttachedFile } from './FileCarousel';
@@ -215,7 +214,6 @@ export function ChatContainer() {
           onReconnect={reconnect}
         >
           <div className="flex items-center gap-1">
-            <ChatOptions disabled={isLoading} />
             <ModelSelector
               hasOpenai={userSettings?.has_openai_key ?? false}
               hasOpenrouter={userSettings?.has_openrouter_key ?? false}

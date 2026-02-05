@@ -500,7 +500,6 @@ async def logfire_websocket(
 
             todo_storage = CallbackTodoStorage(on_update=on_todos_update)
             todo_toolset = create_todo_toolset(storage=todo_storage)
-            project_memory_enabled = data.get("project_memory_enabled", False)
 
             # Create deps from project
             deps = Deps.from_project(
@@ -523,7 +522,6 @@ async def logfire_websocket(
                 logfire_time_range=context.get("logfire_time_range"),
                 span_contexts=context.get("span_contexts"),
                 conversation_id=str(current_conversation_id) if current_conversation_id else None,
-                project_memory_enabled=project_memory_enabled,
             )
 
             await manager.send_event(websocket, "user_prompt", {"content": user_message})

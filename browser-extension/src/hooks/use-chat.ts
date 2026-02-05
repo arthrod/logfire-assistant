@@ -28,7 +28,6 @@ export function useChat() {
     isLoading,
     error,
     currentTodos,
-    projectMemoryEnabled,
     addMessage,
     updateMessage,
     addToolCall,
@@ -341,8 +340,6 @@ export function useChat() {
         // Include model selection (if user selected one)
         model: selectedModel?.id,
         provider: selectedModel?.provider,
-        // Project memory feature
-        project_memory_enabled: projectMemoryEnabled,
         // Include attachments
         attachments: attachmentData,
         context: {
@@ -379,7 +376,6 @@ export function useChat() {
       selectedEnvironments,
       selectedModel,
       resolvedTheme,
-      projectMemoryEnabled,
     ]
   );
 

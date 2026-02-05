@@ -12,6 +12,7 @@ interface KineticTextProps {
   highlightColor?: string;
   charStagger?: number;
   style?: React.CSSProperties;
+  wordStyle?: React.CSSProperties;
 }
 
 export const KineticText: React.FC<KineticTextProps> = ({
@@ -25,6 +26,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
   highlightColor = "#E92063",
   charStagger,
   style,
+  wordStyle,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -164,6 +166,7 @@ export const KineticText: React.FC<KineticTextProps> = ({
               transform: `translateY(${translateY}px)`,
               color: isHighlighted ? highlightColor : color,
               willChange: "transform, opacity",
+              ...wordStyle,
             }}
           >
             {word}

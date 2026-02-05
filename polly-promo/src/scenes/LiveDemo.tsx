@@ -9,6 +9,7 @@ import {
 import { GradientBackground } from "../components/GradientBackground";
 import { ChatWindow } from "../components/ChatWindow";
 import { AnimatedChart } from "../components/AnimatedChart";
+import { NoiseBg } from "../components/NoiseBg";
 
 const CHART_DATA = [
   { label: "Logfire API", value: 3812, color: "#ef4444" },
@@ -109,31 +110,19 @@ const Msg: React.FC<{
 };
 
 /*
- * ── Timeline (555 frames) ───────────────────────────────
+ * ── Timeline (~492 frames) ──────────────────────────────
  *
  *   0-10   ChatWindow enters
  *  15-32   User types "Show me all errors..."
- *  35-57   ▸ CUTAWAY "Natural language queries"
- *  60-121  AI types error response
- * 125-147  ▸ CUTAWAY "Error detection"
- * 150-170  User types "Why is the API so slow?"
- * 173-195  ▸ CUTAWAY "Performance analysis"
- * 198-278  AI types breakdown response
- * 275-295  Table rows stagger in
- * 295-325  Timeout row glow
- * 318-348  Chart bars animate
- * 352-374  ▸ CUTAWAY "Trace visualization"
- * 377-385  User types "How do I fix this?"
- * 390-480  AI types fix suggestion
- * 484-506  ▸ CUTAWAY "Actionable fixes"
+ *  42-102  AI types error response
+ * 112-131  User types "Why is the API so slow?"
+ * 140-221  AI types breakdown response
+ * 225-248  Table rows stagger in
+ * 248-278  Timeout row glow
+ * 260-290  Chart bars animate
+ * 305-312  User types "How do I fix this?"
+ * 320-394  AI types fix suggestion
  */
-const CUTAWAYS = [
-  { text: "Natural language queries", startFrame: 35, duration: 22 },
-  { text: "Error detection", startFrame: 125, duration: 22 },
-  { text: "Performance analysis", startFrame: 173, duration: 22 },
-  { text: "Trace visualization", startFrame: 352, duration: 22 },
-  { text: "Actionable fixes", startFrame: 484, duration: 22 },
-];
 
 /* ── Scene ────────────────────────────────────────────── */
 export const LiveDemo: React.FC = () => {
@@ -141,7 +130,7 @@ export const LiveDemo: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // Table
-  const tableStart = 275;
+  const tableStart = 225;
   const tableOpacity = interpolate(frame - tableStart, [0, 15], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -149,25 +138,17 @@ export const LiveDemo: React.FC = () => {
 
   // Timeout row highlight glow
   const timeoutGlow =
-    frame >= 295 && frame < 325
-      ? interpolate(frame, [295, 305, 325], [0, 1, 0], {
+    frame >= 248 && frame < 278
+      ? interpolate(frame, [248, 258, 278], [0, 1, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })
       : 0;
 
-  // Dim chat during cutaways
-  const cutawayDim = CUTAWAYS.reduce((dim, c) => {
-    const rel = frame - c.startFrame;
-    if (rel < 0 || rel > c.duration) return dim;
-    const fadeIn = interpolate(rel, [0, 6], [0, 1], { extrapolateRight: "clamp" });
-    const fadeOut = interpolate(rel, [c.duration - 6, c.duration], [1, 0], { extrapolateLeft: "clamp" });
-    return Math.max(dim, Math.min(fadeIn, fadeOut));
-  }, 0);
-
   return (
     <AbsoluteFill>
       <GradientBackground variant="cool" />
+      <NoiseBg speed={0.006} color="#60a5fa" baseOpacity={0.08} circleRadius={2} maxOffset={20} rows={8} cols={12} />
 
       {/* Centered chat window */}
       <div
@@ -178,8 +159,6 @@ export const LiveDemo: React.FC = () => {
           left: "50%",
           transform: "translateX(-50%)",
           width: 1050,
-          opacity: interpolate(cutawayDim, [0, 1], [1, 0.12]),
-          transition: "opacity 0.15s",
         }}
       >
         <ChatWindow startFrame={0}>
@@ -201,7 +180,7 @@ export const LiveDemo: React.FC = () => {
             <Msg
               text="Found 12 errors across 3 endpoints. The most frequent is a timeout on /api/chat with 8 occurrences in the last 2 hours."
               isUser={false}
-              startFrame={60}
+              startFrame={42}
               typewriter
               charsPerFrame={2}
             />
@@ -210,14 +189,14 @@ export const LiveDemo: React.FC = () => {
             <Msg
               text="Why is the API so slow? Break down the request."
               isUser
-              startFrame={150}
+              startFrame={112}
               typewriter
               charsPerFrame={2.5}
             />
             <Msg
               text="The API call took 3.8s — that's 73% of total request time. The bottleneck is a TIMEOUT on the external Logfire endpoint. Here's the breakdown:"
               isUser={false}
-              startFrame={198}
+              startFrame={140}
               typewriter
               charsPerFrame={1.8}
             />
@@ -343,7 +322,7 @@ export const LiveDemo: React.FC = () => {
             <div style={{ marginLeft: 44, marginRight: 40 }}>
               <AnimatedChart
                 data={CHART_DATA}
-                startFrame={318}
+                startFrame={260}
                 width={940}
                 height={200}
                 title="Request Duration Breakdown"
@@ -354,59 +333,21 @@ export const LiveDemo: React.FC = () => {
             <Msg
               text="How do I fix this?"
               isUser
-              startFrame={377}
+              startFrame={305}
               typewriter
               charsPerFrame={2.5}
             />
             <Msg
               text="Add a connection pool limit (max_connections=10) and set a 2s timeout on the external API call. Also consider caching frequently queried schemas to reduce load."
               isUser={false}
-              startFrame={390}
+              startFrame={320}
               typewriter
-              charsPerFrame={1.8}
+              charsPerFrame={2.2}
             />
           </div>
         </ChatWindow>
       </div>
 
-      {/* Cutaway overlays */}
-      {CUTAWAYS.map((cutaway, i) => {
-        const rel = frame - cutaway.startFrame;
-        if (rel < 0 || rel > cutaway.duration) return null;
-        const fadeIn = interpolate(rel, [0, 6], [0, 1], { extrapolateRight: "clamp" });
-        const fadeOut = interpolate(rel, [cutaway.duration - 6, cutaway.duration], [1, 0], { extrapolateLeft: "clamp" });
-        const opacity = Math.min(fadeIn, fadeOut);
-        const textProgress = spring({
-          frame: Math.max(0, rel - 3),
-          fps,
-          config: { mass: 0.4, stiffness: 120, damping: 12 },
-        });
-        return (
-          <AbsoluteFill
-            key={i}
-            style={{
-              justifyContent: "center",
-              alignItems: "center",
-              zIndex: 30,
-            }}
-          >
-            <div
-              style={{
-                fontSize: 52,
-                fontWeight: 800,
-                fontFamily: "Inter, system-ui, sans-serif",
-                color: "#f1f5f9",
-                opacity: interpolate(textProgress, [0, 1], [0, 1]) * opacity,
-                transform: `scale(${interpolate(textProgress, [0, 1], [0.85, 1])})`,
-                letterSpacing: "-0.03em",
-                textShadow: "0 0 60px rgba(233, 32, 99, 0.3)",
-              }}
-            >
-              {cutaway.text}
-            </div>
-          </AbsoluteFill>
-        );
-      })}
     </AbsoluteFill>
   );
 };

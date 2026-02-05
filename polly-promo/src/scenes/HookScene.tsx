@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { GradientBackground } from "../components/GradientBackground";
 import { KineticText } from "../components/KineticText";
+import { NoiseBg } from "../components/NoiseBg";
 
 /* Floating error snippets — drifting code fragments for visual chaos */
 const ERROR_LINES = [
@@ -38,6 +39,12 @@ export const HookScene: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
+  // Content fade-out before transition to screenshots
+  const contentFade = interpolate(frame, [120, 142], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
   // Pain points — horizontal, with colored accent, lineSlam
   const painPoints = [
     { text: "Massive traces.", startFrame: 55, color: "#ef4444" },
@@ -48,6 +55,7 @@ export const HookScene: React.FC = () => {
   return (
     <AbsoluteFill>
       <GradientBackground variant="dramatic" pulseSpeed={0.025} />
+      <NoiseBg speed={0.008} color="#ef4444" baseOpacity={0.12} circleRadius={2.5} maxOffset={25} />
 
       {/* Floating error code fragments */}
       {ERROR_LINES.map((err, i) => (
@@ -78,12 +86,13 @@ export const HookScene: React.FC = () => {
         }}
       />
 
-      {/* Main content — with screen shake */}
+      {/* Main content */}
       <AbsoluteFill
         style={{
           zIndex: 2,
           justifyContent: "center",
           alignItems: "center",
+          opacity: contentFade,
         }}
       >
         <div

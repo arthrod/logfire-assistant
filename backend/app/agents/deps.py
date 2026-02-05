@@ -80,8 +80,6 @@ class Deps:
     project_name: str | None = None
     # Model context (for sub-agents like SQL agent)
     model_id: str | None = None
-    # Project memory feature - enables searching across past conversations
-    project_memory_enabled: bool = False
 
     @classmethod
     def from_project(
@@ -96,7 +94,6 @@ class Deps:
         model_id: str | None = None,
         custom_instructions: str | None = None,
         theme: str = DEFAULT_THEME,
-        project_memory_enabled: bool = False,
         openrouter_api_key: str | None = None,
         pydantic_ai_gateway_key: str | None = None,
         **kwargs: Any,
@@ -115,6 +112,5 @@ class Deps:
             selected_environments=environments,
             project_name=project_name,
             model_id=model_id,
-            project_memory_enabled=project_memory_enabled,
             **kwargs,
         )

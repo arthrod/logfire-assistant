@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { GradientBackground } from "../components/GradientBackground";
 import { KineticText } from "../components/KineticText";
+import { NoiseBg } from "../components/NoiseBg";
 
 function hexToRgb(hex: string): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -29,6 +30,7 @@ export const PowerStats: React.FC = () => {
   return (
     <AbsoluteFill>
       <GradientBackground variant="dramatic" pulseSpeed={0.03} />
+      <NoiseBg speed={0.01} color="#E92063" baseOpacity={0.1} circleRadius={3} maxOffset={30} />
 
       {/* Section title */}
       <div

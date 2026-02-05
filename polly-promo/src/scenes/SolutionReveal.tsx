@@ -8,6 +8,7 @@ import {
 } from "remotion";
 import { GradientBackground } from "../components/GradientBackground";
 import { KineticText } from "../components/KineticText";
+import { NoiseBg } from "../components/NoiseBg";
 
 export const SolutionReveal: React.FC = () => {
   const frame = useCurrentFrame();
@@ -63,6 +64,7 @@ export const SolutionReveal: React.FC = () => {
   return (
     <AbsoluteFill>
       <GradientBackground variant="dramatic" pulseSpeed={0.03} />
+      <NoiseBg speed={0.01} color="#8b5cf6" baseOpacity={0.1} circleRadius={2.5} maxOffset={25} />
 
       <AbsoluteFill
         style={{
@@ -200,7 +202,7 @@ export const SolutionReveal: React.FC = () => {
               fontSize={72}
               fontWeight={900}
               color="#f1f5f9"
-              style={{
+              wordStyle={{
                 background:
                   "linear-gradient(135deg, #E92063, #ff4081, #8b5cf6)",
                 WebkitBackgroundClip: "text",

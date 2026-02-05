@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate } from "remotion";
 import { GradientBackground } from "../components/GradientBackground";
 import { KineticText } from "../components/KineticText";
+import { NoiseBg } from "../components/NoiseBg";
 
 export const CallToAction: React.FC = () => {
   const frame = useCurrentFrame();
@@ -55,35 +56,10 @@ export const CallToAction: React.FC = () => {
   // Glow pulse
   const glowPulse = Math.sin(frame * 0.05) * 0.3 + 0.7;
 
-  // Particle-like dots
-  const dots = Array.from({ length: 20 }, (_, i) => ({
-    x: Math.sin(i * 1.7 + frame * 0.015) * 400 + 960,
-    y: Math.cos(i * 2.3 + frame * 0.012) * 300 + 540,
-    size: 2 + Math.sin(i * 3.1 + frame * 0.03) * 1.5,
-    opacity: 0.1 + Math.sin(i * 0.8 + frame * 0.02) * 0.08,
-  }));
-
   return (
     <AbsoluteFill>
       <GradientBackground variant="dramatic" pulseSpeed={0.025} />
-
-      {/* Floating particles */}
-      {dots.map((dot, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: dot.x,
-            top: dot.y,
-            width: dot.size,
-            height: dot.size,
-            borderRadius: "50%",
-            background: i % 2 === 0 ? "#d946ef" : "#a855f7",
-            opacity: dot.opacity,
-            filter: "blur(1px)",
-          }}
-        />
-      ))}
+      <NoiseBg speed={0.01} color="#d946ef" baseOpacity={0.12} circleRadius={3} maxOffset={30} />
 
       <AbsoluteFill
         style={{
