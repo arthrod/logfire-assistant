@@ -232,7 +232,7 @@ export function MessageItem({ message, showAvatar = true }: MessageItemProps) {
             {/* Tool calls */}
             {message.toolCalls && message.toolCalls.length > 0 && (
               <div className="flex w-full flex-col gap-2 mt-1">
-                {/* Inline tools (query_logfire_data, generate_chart, write_todos) */}
+                {/* Inline tools (execute_sql, generate_chart, write_todos) */}
                 {message.toolCalls
                   .filter((tc) => INLINE_TOOLS.includes(tc.name))
                   .map((toolCall) => (

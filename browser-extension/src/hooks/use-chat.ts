@@ -101,7 +101,7 @@ export function useChat() {
       switch (message.type) {
         case 'model_request_start': {
           // Only create new message if current has VISIBLE content
-          // (text or non-meta tools like query_logfire_data)
+          // (text or non-meta tools like execute_sql)
           // This prevents empty messages from meta-only tool calls
           if (currentMessageId.current && currentMessageHasVisibleContent.current) {
             // Mark previous message as not streaming (removes cursor)

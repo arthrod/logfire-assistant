@@ -78,7 +78,7 @@ class Deps:
     tool_call_id: str | None = None
     # Project context (from user's configured project)
     project_name: str | None = None
-    # Model context (for sub-agents like SQL agent)
+    # Model context
     model_id: str | None = None
 
     @classmethod

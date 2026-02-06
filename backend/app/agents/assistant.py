@@ -20,7 +20,7 @@ from app.agents.deps import DEFAULT_DATA_REGION, CallbackTodoStorage, Deps
 from app.agents.models import LLMProvider
 from app.agents.prompts.main_agent import LOGFIRE_SYSTEM_PROMPT
 from app.agents.tools.chart_tool import generate_chart
-from app.agents.tools.sql_query_tool import query_logfire_data
+from app.agents.tools.sql_executor import _get_schema_cached, execute_sql
 
 logger = logging.getLogger(__name__)
 
@@ -141,6 +141,55 @@ def _build_custom_instructions(ctx: RunContext[Deps]) -> str:
     )
 
 
+async def _build_schema_context(ctx: RunContext[Deps]) -> str:
+    """Inject database schema from Logfire API into the system prompt."""
+    if not ctx.deps.logfire_read_token:
+        return ""
+    data_region = ctx.deps.logfire_data_region or DEFAULT_DATA_REGION
+    schema_sql = await _get_schema_cached(ctx.deps.logfire_read_token, data_region)
+    if not schema_sql:
+        return ""
+    return f"\n\n## Database Schema (from Logfire API)\n\n```sql\n{schema_sql}\n```"
+
+
+def _build_environment_context(ctx: RunContext[Deps]) -> str:
+    """Add environment filter context for SQL queries."""
+    if not ctx.deps.selected_environments:
+        return ""
+    envs = ctx.deps.selected_environments
+    if len(envs) == 1:
+        return (
+            f"\n\n## Environment Filter (CRITICAL)\n"
+            f"User is filtering by environment '{envs[0]}'. "
+            f"You MUST add `WHERE deployment_environment = '{envs[0]}'` to ALL queries."
+        )
+    env_list = ", ".join(f"'{e}'" for e in envs)
+    return (
+        f"\n\n## Environment Filter (CRITICAL)\n"
+        f"User is filtering by environments {envs}. "
+        f"You MUST add `WHERE deployment_environment IN ({env_list})` to ALL queries."
+    )
+
+
+def _build_time_range_context(ctx: RunContext[Deps]) -> str:
+    """Add Logfire UI time range context for SQL queries."""
+    if not ctx.deps.logfire_time_range:
+        return ""
+    tr = ctx.deps.logfire_time_range
+    if tr.get("type") == "relative":
+        return (
+            f"\n\n## Active Time Range\n"
+            f"User is viewing Logfire UI with time range: last {tr.get('last', '1h')}. "
+            f"Use this as the default time filter unless user specifies otherwise."
+        )
+    if tr.get("type") == "absolute":
+        return (
+            f"\n\n## Active Time Range\n"
+            f"User is viewing custom time range: {tr.get('since', '')} to {tr.get('until', '')}. "
+            f"Use these timestamps for filtering unless user specifies otherwise."
+        )
+    return ""
+
 
 class LogfireAgent:
     """Logfire agent for trace analysis.
@@ -222,8 +271,11 @@ class LogfireAgent:
         agent.system_prompt(_build_span_context)
         agent.system_prompt(_build_project_context)
         agent.system_prompt(_build_custom_instructions)
+        agent.system_prompt(_build_schema_context)
+        agent.system_prompt(_build_environment_context)
+        agent.system_prompt(_build_time_range_context)
 
-        agent.tool(query_logfire_data)
+        agent.tool(execute_sql)
         agent.tool_plain(generate_chart)
 
         return agent

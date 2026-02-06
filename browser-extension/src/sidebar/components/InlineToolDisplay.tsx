@@ -16,7 +16,8 @@ import { MarkdownContent } from './MarkdownContent';
 
 // Tools that should be displayed inline instead of as cards
 export const INLINE_TOOLS = [
-  'query_logfire_data',
+  'execute_sql',
+  'query_logfire_data', // backwards compat for old conversations
   'generate_chart',
   'write_todos',
   'read_todos',
@@ -59,10 +60,18 @@ export function InlineToolDisplay({ toolCall }: InlineToolDisplayProps) {
 
   // Tool-specific configuration
   const toolConfig = {
+    execute_sql: {
+      icon: Database,
+      runningText: 'Executing SQL...',
+      completedText: null, // Shows SQL result instead
+      color: 'text-[var(--accent-cyan)]',
+      bgColor: 'bg-[var(--accent-cyan)]',
+    },
     query_logfire_data: {
+      // backwards compat for old conversations
       icon: Database,
       runningText: 'Querying Logfire...',
-      completedText: null, // Shows SQL result instead
+      completedText: null,
       color: 'text-[var(--accent-cyan)]',
       bgColor: 'bg-[var(--accent-cyan)]',
     },
@@ -120,8 +129,11 @@ export function InlineToolDisplay({ toolCall }: InlineToolDisplayProps) {
 
   // Completed state - show result based on tool type
   if (isCompleted) {
-    // query_logfire_data shows SQL result
-    if (toolCall.name === 'query_logfire_data' && toolCall.result) {
+    // SQL tool shows query result (execute_sql + backwards compat query_logfire_data)
+    if (
+      (toolCall.name === 'execute_sql' || toolCall.name === 'query_logfire_data') &&
+      toolCall.result
+    ) {
       return <QueryResultDisplay result={toolCall.result} />;
     }
 
