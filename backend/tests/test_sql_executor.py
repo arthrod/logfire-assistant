@@ -194,9 +194,7 @@ class TestExecuteSqlIntegration:
         """Test that missing token returns appropriate error."""
         mock_ctx.deps.logfire_read_token = None
 
-        result = await execute_sql(
-            mock_ctx, sql_query="SELECT * FROM records LIMIT 10"
-        )
+        result = await execute_sql(mock_ctx, sql_query="SELECT * FROM records LIMIT 10")
 
         parsed = json.loads(result)
         assert "error" in parsed
@@ -216,9 +214,7 @@ class TestExecuteSqlIntegration:
     @pytest.mark.anyio
     async def test_markdown_sql_is_cleaned(self, mock_ctx):
         """Test that markdown-wrapped SQL is cleaned before execution."""
-        with patch(
-            "app.agents.tools.sql_executor.LogfireService"
-        ) as mock_service_cls:
+        with patch("app.agents.tools.sql_executor.LogfireService") as mock_service_cls:
             mock_service = MagicMock()
             mock_service.query_json = AsyncMock(return_value=[{"count": 42}])
             mock_service_cls.return_value = mock_service
@@ -236,9 +232,7 @@ class TestExecuteSqlIntegration:
     @pytest.mark.anyio
     async def test_successful_execution(self, mock_ctx):
         """Test successful SQL execution returns data."""
-        with patch(
-            "app.agents.tools.sql_executor.LogfireService"
-        ) as mock_service_cls:
+        with patch("app.agents.tools.sql_executor.LogfireService") as mock_service_cls:
             mock_service = MagicMock()
             mock_service.query_json = AsyncMock(
                 return_value=[
@@ -261,13 +255,9 @@ class TestExecuteSqlIntegration:
     @pytest.mark.anyio
     async def test_execution_error_returns_hint(self, mock_ctx):
         """Test that execution errors return helpful hints."""
-        with patch(
-            "app.agents.tools.sql_executor.LogfireService"
-        ) as mock_service_cls:
+        with patch("app.agents.tools.sql_executor.LogfireService") as mock_service_cls:
             mock_service = MagicMock()
-            mock_service.query_json = AsyncMock(
-                side_effect=Exception("Column 'foo' not found")
-            )
+            mock_service.query_json = AsyncMock(side_effect=Exception("Column 'foo' not found"))
             mock_service_cls.return_value = mock_service
 
             result = await execute_sql(
