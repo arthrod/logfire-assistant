@@ -7,10 +7,8 @@ interface ChatState {
   isLoading: boolean;
   error: string | null;
   currentTodos: Todo[];
-  projectMemoryEnabled: boolean;
 
   addMessage: (message: ChatMessage) => void;
-  setProjectMemoryEnabled: (enabled: boolean) => void;
   updateMessage: (id: string, updater: (msg: ChatMessage) => ChatMessage) => void;
   addToolCall: (messageId: string, toolCall: ToolCall) => void;
   updateToolCall: (
@@ -32,9 +30,6 @@ export const useChatStore = create<ChatState>((set) => ({
   isLoading: false,
   error: null,
   currentTodos: [],
-  projectMemoryEnabled: false,
-
-  setProjectMemoryEnabled: (enabled) => set({ projectMemoryEnabled: enabled }),
 
   addMessage: (message) =>
     set((state) => ({

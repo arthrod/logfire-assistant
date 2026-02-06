@@ -5,27 +5,22 @@ import {
   Code,
   Copy,
   Database,
-  ExternalLink,
   Eye,
   ListTodo,
-  MessageSquare,
-  Search,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { api } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { useChatStore } from '@/stores/chat-store';
-import type { ChatMessage, MessageSegment, ToolCall, ToolCall as ToolCallType } from '@/types';
+import type { ToolCall } from '@/types';
 import { ChartRenderer } from './ChartRenderer';
 import { MarkdownContent } from './MarkdownContent';
 
 // Tools that should be displayed inline instead of as cards
 export const INLINE_TOOLS = [
-  'query_logfire_data',
+  'execute_sql',
+  'query_logfire_data', // backwards compat for old conversations
   'generate_chart',
   'write_todos',
   'read_todos',
-  'search_project_memory',
 ];
 
 // Minimum time to show the running indicator (prevents flashing for fast tools)
@@ -65,10 +60,18 @@ export function InlineToolDisplay({ toolCall }: InlineToolDisplayProps) {
 
   // Tool-specific configuration
   const toolConfig = {
+    execute_sql: {
+      icon: Database,
+      runningText: 'Executing SQL...',
+      completedText: null, // Shows SQL result instead
+      color: 'text-[var(--accent-cyan)]',
+      bgColor: 'bg-[var(--accent-cyan)]',
+    },
     query_logfire_data: {
+      // backwards compat for old conversations
       icon: Database,
       runningText: 'Querying Logfire...',
-      completedText: null, // Shows SQL result instead
+      completedText: null,
       color: 'text-[var(--accent-cyan)]',
       bgColor: 'bg-[var(--accent-cyan)]',
     },
@@ -85,13 +88,6 @@ export function InlineToolDisplay({ toolCall }: InlineToolDisplayProps) {
       completedText: 'Tasks updated',
       color: 'text-[var(--accent-yellow)]',
       bgColor: 'bg-[var(--accent-yellow)]',
-    },
-    search_project_memory: {
-      icon: Search,
-      runningText: 'Searching project history...',
-      completedText: null, // Shows search results instead
-      color: 'text-[var(--accent-green)]',
-      bgColor: 'bg-[var(--accent-green)]',
     },
   };
 
@@ -133,19 +129,17 @@ export function InlineToolDisplay({ toolCall }: InlineToolDisplayProps) {
 
   // Completed state - show result based on tool type
   if (isCompleted) {
-    // query_logfire_data shows SQL result
-    if (toolCall.name === 'query_logfire_data' && toolCall.result) {
+    // SQL tool shows query result (execute_sql + backwards compat query_logfire_data)
+    if (
+      (toolCall.name === 'execute_sql' || toolCall.name === 'query_logfire_data') &&
+      toolCall.result
+    ) {
       return <QueryResultDisplay result={toolCall.result} />;
     }
 
     // generate_chart shows the interactive chart
     if (toolCall.name === 'generate_chart' && toolCall.result) {
       return <ChartResultDisplay result={toolCall.result} />;
-    }
-
-    // search_project_memory shows search results
-    if (toolCall.name === 'search_project_memory' && toolCall.result) {
-      return <MemorySearchResultDisplay result={toolCall.result} />;
     }
 
     // Tools with completedText show a success indicator
@@ -483,227 +477,3 @@ function ChartResultDisplay({ result }: ChartResultDisplayProps) {
   return <ChartRenderer spec={chartSpec} />;
 }
 
-// Memory search result display component
-interface MemorySearchResultDisplayProps {
-  result: unknown;
-}
-
-interface MemorySearchResultItem {
-  conversation_id: string;
-  conversation_title: string;
-  message_role: string;
-  message_snippet: string;
-  relevance_context: string;
-}
-
-function MemorySearchResultDisplay({ result }: MemorySearchResultDisplayProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [loadingConvId, setLoadingConvId] = useState<string | null>(null);
-  const { loadConversation } = useChatStore();
-
-  // Parse result
-  let success = false;
-  let results: MemorySearchResultItem[] = [];
-  let query = '';
-  let totalFound = 0;
-  let errorMessage: string | null = null;
-
-  if (typeof result === 'string') {
-    try {
-      const parsed = JSON.parse(result);
-      success = parsed.success ?? false;
-      results = parsed.results ?? [];
-      query = parsed.query ?? '';
-      totalFound = parsed.total_found ?? 0;
-      if (!success && parsed.message) {
-        errorMessage = parsed.message;
-      }
-    } catch {
-      errorMessage = 'Failed to parse search results';
-    }
-  } else if (typeof result === 'object' && result !== null) {
-    const r = result as Record<string, unknown>;
-    success = Boolean(r.success);
-    results = (r.results as MemorySearchResultItem[]) ?? [];
-    query = String(r.query ?? '');
-    totalFound = Number(r.total_found ?? 0);
-    if (!success && r.message) {
-      errorMessage = String(r.message);
-    }
-  }
-
-  // Error state
-  if (errorMessage || !success) {
-    return (
-      <div className="my-2">
-        <div className="flex items-center gap-2 mb-1.5">
-          <Search className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-          <span className="text-xs text-[var(--text-muted)]">
-            {errorMessage || 'No results found'}
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  // No results
-  if (results.length === 0) {
-    return (
-      <div className="my-2">
-        <div className="flex items-center gap-2">
-          <Search className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-          <span className="text-xs text-[var(--text-muted)]">No matches found for "{query}"</span>
-        </div>
-      </div>
-    );
-  }
-
-  // Helper to highlight search term in snippet
-  const highlightMatch = (text: string, searchQuery: string) => {
-    if (!searchQuery) return text;
-    const regex = new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-    const parts = text.split(regex);
-    return parts.map((part, i) =>
-      regex.test(part) ? (
-        <span key={i} className="text-[var(--text-primary)] font-medium">
-          {part}
-        </span>
-      ) : (
-        part
-      )
-    );
-  };
-
-  // Navigate to a conversation
-  const handleNavigateToConversation = async (conversationId: string) => {
-    setLoadingConvId(conversationId);
-    try {
-      const fullConversation = await api.getConversation(conversationId);
-
-      // Convert API messages to ChatMessage format
-      const chatMessages: ChatMessage[] = (fullConversation.messages || []).map((msg) => {
-        const toolCalls: ToolCallType[] = (msg.tool_calls || []).map((tc) => ({
-          id: tc.id,
-          name: tc.tool_name,
-          args: tc.args,
-          result: tc.result,
-          status: tc.status === 'failed' ? 'error' : tc.status,
-          chartUrl: tc.chart_url ?? undefined,
-        }));
-
-        const segments: MessageSegment[] | undefined =
-          msg.segments?.length > 0
-            ? msg.segments.map(
-                (seg): MessageSegment => ({
-                  id: seg.id,
-                  sequence: seg.sequence,
-                  segment_type: seg.segment_type,
-                  content: seg.content ?? undefined,
-                  tool_call_id: seg.tool_call_id ?? undefined,
-                })
-              )
-            : undefined;
-
-        // Convert attachments
-        const attachments =
-          msg.attachments?.length > 0
-            ? msg.attachments.map((att) => ({
-                id: att.id,
-                filename: att.filename,
-                contentType: att.content_type,
-                fileSize: att.file_size,
-                url: api.getAttachmentUrl(att.url),
-              }))
-            : undefined;
-
-        return {
-          id: msg.id,
-          role: msg.role,
-          content: msg.content,
-          timestamp: new Date(msg.created_at),
-          toolCalls,
-          segments,
-          attachments,
-          isStreaming: false,
-        };
-      });
-
-      loadConversation(conversationId, chatMessages);
-    } catch (e) {
-      console.error('Failed to navigate to conversation:', e);
-    } finally {
-      setLoadingConvId(null);
-    }
-  };
-
-  const displayResults = isExpanded ? results : results.slice(0, 2);
-
-  return (
-    <div className="my-2">
-      <div className="flex items-center gap-2 mb-2">
-        <Search className="h-3.5 w-3.5 text-[var(--accent-green)]" />
-        <span className="text-xs font-medium text-[var(--text-secondary)]">
-          Found {totalFound} {totalFound === 1 ? 'reference' : 'references'}
-        </span>
-        <span className="text-xs text-[var(--text-muted)]">for "{query}"</span>
-      </div>
-
-      <div className="space-y-2">
-        {displayResults.map((item, idx) => (
-          <button
-            key={idx}
-            onClick={() => handleNavigateToConversation(item.conversation_id)}
-            disabled={loadingConvId === item.conversation_id}
-            className={cn(
-              'w-full text-left rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-tertiary)] p-2.5',
-              'hover:border-[var(--accent-green)]/30 hover:bg-[var(--bg-hover)] transition-colors',
-              'cursor-pointer group',
-              loadingConvId === item.conversation_id && 'opacity-70'
-            )}
-          >
-            <div className="flex items-start gap-2">
-              <MessageSquare
-                className={cn(
-                  'h-3.5 w-3.5 mt-0.5 shrink-0 transition-colors',
-                  loadingConvId === item.conversation_id
-                    ? 'text-[var(--text-muted)] animate-pulse'
-                    : 'text-[var(--accent-green)]'
-                )}
-              />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-medium text-[var(--text-primary)] truncate group-hover:text-[var(--accent-green)] transition-colors">
-                    {item.conversation_title}
-                  </span>
-                  <span
-                    className={cn(
-                      'text-2xs px-1.5 py-0.5 rounded',
-                      item.message_role === 'user'
-                        ? 'bg-[var(--accent-cyan)]/10 text-[var(--accent-cyan)]'
-                        : 'bg-[var(--accent-purple)]/10 text-[var(--accent-purple)]'
-                    )}
-                  >
-                    {item.message_role}
-                  </span>
-                  <ExternalLink className="h-3 w-3 text-[var(--text-muted)] opacity-0 group-hover:opacity-100 transition-opacity ml-auto" />
-                </div>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed line-clamp-2">
-                  {highlightMatch(item.message_snippet, query)}
-                </p>
-              </div>
-            </div>
-          </button>
-        ))}
-      </div>
-
-      {results.length > 2 && (
-        <button
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-2 text-xs text-[var(--accent-green)] hover:underline"
-        >
-          {isExpanded ? 'Show less' : `Show ${results.length - 2} more`}
-        </button>
-      )}
-    </div>
-  );
-}

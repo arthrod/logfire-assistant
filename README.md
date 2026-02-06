@@ -96,10 +96,10 @@ Vstorm's Logfire AI Assistant acts as your **AI debugging partner** — it under
 | ![Prompts View](assets/screenshots/prompts_view.png) | ![Conversations](assets/screenshots/conversations.png) |
 | *Quick access to saved prompts* | *Browse and continue past conversations* |
 
-| File Attachments | Project Memory |
+| File Attachments | |
 |:---:|:---:|
-| ![File Input](assets/screenshots/file_input.png) | ![Project Memory](assets/screenshots/project_memory.png) |
-| *Attach files for context* | *Search across conversation history* |
+| ![File Input](assets/screenshots/file_input.png) | |
+| *Attach files for context* | |
 
 ---
 

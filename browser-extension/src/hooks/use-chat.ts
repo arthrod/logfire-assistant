@@ -28,7 +28,6 @@ export function useChat() {
     isLoading,
     error,
     currentTodos,
-    projectMemoryEnabled,
     addMessage,
     updateMessage,
     addToolCall,
@@ -102,7 +101,7 @@ export function useChat() {
       switch (message.type) {
         case 'model_request_start': {
           // Only create new message if current has VISIBLE content
-          // (text or non-meta tools like query_logfire_data)
+          // (text or non-meta tools like execute_sql)
           // This prevents empty messages from meta-only tool calls
           if (currentMessageId.current && currentMessageHasVisibleContent.current) {
             // Mark previous message as not streaming (removes cursor)
@@ -341,8 +340,6 @@ export function useChat() {
         // Include model selection (if user selected one)
         model: selectedModel?.id,
         provider: selectedModel?.provider,
-        // Project memory feature
-        project_memory_enabled: projectMemoryEnabled,
         // Include attachments
         attachments: attachmentData,
         context: {
@@ -379,7 +376,6 @@ export function useChat() {
       selectedEnvironments,
       selectedModel,
       resolvedTheme,
-      projectMemoryEnabled,
     ]
   );
 
