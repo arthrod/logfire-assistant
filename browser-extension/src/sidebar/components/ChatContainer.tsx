@@ -169,7 +169,7 @@ export function ChatContainer() {
                 <img src="/icons/icon-128.png" alt="Pydra" className="h-12 w-12" />
               </div>
               <h2 className="mb-1 text-base font-semibold text-[var(--text-primary)]">
-                Welcome to LogFire
+                Welcome to Logfire
               </h2>
               <p className="text-xs text-[var(--text-muted)]">
                 Your AI assistant for debugging Logfire traces

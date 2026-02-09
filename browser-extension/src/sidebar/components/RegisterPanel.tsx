@@ -89,7 +89,7 @@ export function RegisterPanel({ onSwitchToLogin }: RegisterPanelProps) {
           <img src="/icons/icon-128.png" alt="Pydra" className="h-14 w-14" />
         </div>
         <h2 className="mb-1 text-base font-semibold text-[var(--text-primary)]">Create Account</h2>
-        <p className="text-xs text-[var(--text-muted)]">Sign up to start using LogFire</p>
+        <p className="text-xs text-[var(--text-muted)]">Sign up to start using Logfire</p>
       </div>
 
       <form onSubmit={handleRegister} className="w-full max-w-xs space-y-4">

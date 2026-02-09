@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "LogFire - AI Agent Debugger",
+  "name": "Logfire - AI Agent Debugger",
   "version": "0.1.0",
   "description": "Debug and analyze AI agents with Pydantic Logfire",
   "icons": {
@@ -15,7 +15,7 @@
       "32": "icons/icon-32.png",
       "48": "icons/icon-48.png"
     },
-    "default_title": "LogFire"
+    "default_title": "Logfire"
   },
   "permissions": [
     "storage",

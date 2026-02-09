@@ -19,7 +19,7 @@ export function Header({ onSettingsClick, onConversationsClick }: HeaderProps) {
       {/* Logo and name */}
       <div className="flex items-center gap-2">
         <img src="/icons/icon-32.png" alt="Pydra" className="h-6 w-6" />
-        <span className="text-sm font-medium text-[var(--text-primary)]">LogFire</span>
+        <span className="text-sm font-medium text-[var(--text-primary)]">Logfire</span>
         <span className="badge badge-purple">AI</span>
       </div>
 

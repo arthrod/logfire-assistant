@@ -69,7 +69,7 @@ export function LoginPanel({ onSwitchToRegister }: LoginPanelProps) {
           <img src="/icons/icon-128.png" alt="Pydra" className="h-14 w-14" />
         </div>
         <h2 className="mb-1 text-base font-semibold text-[var(--text-primary)]">
-          Login to LogFire
+          Login to Logfire
         </h2>
         <p className="text-xs text-[var(--text-muted)]">
           Sign in to connect with your Logfire data
