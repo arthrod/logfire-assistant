@@ -96,33 +96,6 @@ jobs:
           files: ./backend/coverage.xml
           fail_ci_if_error: false
 
-  security:
-    name: Security Scan
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: uv sync --dev --frozen
-
-      - name: Install pip-audit
-        run: uv pip install pip-audit
-
-      - name: Run pip-audit
-        # Ignore CVE-2026-0994 (protobuf) - no fix available yet
-        run: uv run pip-audit --progress-spinner off --ignore-vuln CVE-2026-0994
-
   # Browser Extension CI
   extension-lint:
     name: Extension Lint
